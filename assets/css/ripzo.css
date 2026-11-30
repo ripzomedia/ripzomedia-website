@@ -1379,3 +1379,32 @@ body.ripzo-nf #page-header .tt-btn-outline span {
 @media (prefers-reduced-motion: reduce) {
 	.ripzo-anim *, .ripzo-logo-track { animation: none !important; }
 }
+
+/* === Pricing (animated monthly packages) === */
+.ripzo-pricing { margin-top: 44px; }
+.ripzo-price-sub { max-width: 680px; font-size: 16.5px; line-height: 1.6; color: #3c3a35; margin-top: 14px; }
+.ripzo-price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; align-items: stretch; }
+.ripzo-price-card { position: relative; background: #fff; border: 1px solid #e2dccb; border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; animation: ripzo-settle .8s ease-out both; transition: transform .35s ease, box-shadow .35s ease; overflow: hidden; }
+.ripzo-price-card:nth-child(2) { animation-delay: .12s; } .ripzo-price-card:nth-child(3) { animation-delay: .24s; }
+.ripzo-price-card:hover { transform: translateY(-7px); box-shadow: 0 22px 44px rgba(16,20,24,.13); }
+.ripzo-price-pop { background: #101418; color: #EDEBE3; border-color: #101418; }
+.ripzo-price-badge { position: absolute; top: 16px; right: 16px; background: #4F9D96; color: #fff; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; animation: ripzo-badgepulse 2.4s ease-in-out infinite; }
+@keyframes ripzo-badgepulse { 0%,100% { transform: scale(1);} 50% { transform: scale(1.07);} }
+.ripzo-price-pop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(143,208,201,.16) 50%, transparent 70%); transform: translateX(-100%); animation: ripzo-scanmove 4.5s ease-in-out infinite; pointer-events: none; }
+.ripzo-price-name { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #4F9D96; }
+.ripzo-price-amt { font-family: 'Newsreader', Georgia, serif; font-size: 46px; font-weight: 600; line-height: 1.05; margin-top: 10px; }
+.ripzo-price-amt small { font-size: 15px; font-family: 'Inter', sans-serif; font-weight: 400; color: #8a8578; margin-left: 4px; }
+.ripzo-price-pop .ripzo-price-amt small { color: #b9b4a6; }
+.ripzo-price-for { font-size: 14px; color: #6d6a61; margin-top: 4px; }
+.ripzo-price-pop .ripzo-price-for { color: #b9b4a6; }
+.ripzo-price-card ul { list-style: none; margin: 20px 0 24px; padding: 0; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.ripzo-price-card li { font-size: 14.5px; line-height: 1.45; padding-left: 26px; position: relative; color: #3c3a35; }
+.ripzo-price-pop li { color: #E3E0D5; }
+.ripzo-price-card li::before { content: '\2713'; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: #eef4f3; color: #35726c; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+.ripzo-price-pop li::before { background: rgba(79,157,150,.25); color: #8fd0c9; }
+.ripzo-price-btn { display: block; text-align: center; background: #101418; color: #fff; padding: 13px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; text-decoration: none; transition: transform .3s ease, background .3s ease; }
+.ripzo-price-btn:hover { transform: scale(1.03); }
+.ripzo-price-pop .ripzo-price-btn { background: #fff; color: #101418; }
+.ripzo-price-note { margin-top: 20px; font-size: 14px; color: #6d6a61; }
+.ripzo-price-note a { color: #101418; font-weight: 600; }
+@media (max-width: 900px) { .ripzo-price-grid { grid-template-columns: 1fr; } }
