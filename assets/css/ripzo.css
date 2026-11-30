@@ -1250,3 +1250,19 @@ body.ripzo-nf #page-header .tt-btn-outline span {
 		animation: none;
 	}
 }
+
+/* Self-hosted preview videos fill their cards */
+.ripzo-reel-thumb video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ripzo-float-card video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
