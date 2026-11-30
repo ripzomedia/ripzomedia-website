@@ -1266,3 +1266,22 @@ body.ripzo-nf #page-header .tt-btn-outline span {
 	object-fit: cover;
 	display: block;
 }
+
+/* === 2026-11-30 late: NO page transition, NO text animation (owner request) === */
+#tt-page-transition { display: none !important; }
+.tt-anim-lines, .tt-anim-fadeinup, .tt-anim-fadein, .tt-anim-scale, [class*="tt-anim-"] {
+	animation: none !important;
+	transition: none !important;
+	opacity: 1 !important;
+	transform: none !important;
+	visibility: visible !important;
+}
+
+/* Only video-bearing elements settle in, gently */
+@keyframes ripzo-settle {
+	from { translate: 0 16px; opacity: 0; }
+	to { translate: 0 0; opacity: 1; }
+}
+.ripzo-reel-card, .ripzo-float-card {
+	animation: ripzo-settle .8s ease-out both;
+}
