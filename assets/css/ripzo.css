@@ -646,3 +646,165 @@ body.tt-transition .tt-ptr-prel-content {
 .tt-ptr-prel-text span {
 	color: #4F9D96;
 }
+
+/* Portfolio titles must never truncate */
+.tt-pgi-title,
+.tt-pgi-title a {
+	white-space: normal !important;
+	overflow: visible !important;
+}
+
+/* Premium glass portfolio (homepage) */
+.ripzo-glass-section {
+	position: relative;
+	overflow: hidden;
+}
+
+.ripzo-glass-section::before,
+.ripzo-glass-section::after {
+	content: "";
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(90px);
+	pointer-events: none;
+}
+
+.ripzo-glass-section::before {
+	width: 480px;
+	height: 480px;
+	top: -140px;
+	right: -100px;
+	background: radial-gradient(circle, rgba(79, 157, 150, 0.30) 0%, rgba(79, 157, 150, 0) 65%);
+	animation: ripzo-drift-a 14s ease-in-out infinite alternate;
+}
+
+.ripzo-glass-section::after {
+	width: 420px;
+	height: 420px;
+	bottom: -160px;
+	left: -120px;
+	background: radial-gradient(circle, rgba(79, 157, 150, 0.20) 0%, rgba(79, 157, 150, 0) 65%);
+	animation: ripzo-drift-b 18s ease-in-out infinite alternate;
+}
+
+.ripzo-tabs-glass .ripzo-tab {
+	background: rgba(255, 255, 255, 0.45);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border: 1px solid rgba(11, 13, 16, 0.14);
+	box-shadow: 0 6px 18px rgba(11, 13, 16, 0.08);
+}
+
+.ripzo-tabs-glass .ripzo-tab.active {
+	background: rgba(11, 13, 16, 0.92);
+	color: #F2F0E9;
+}
+
+.ripzo-glass-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 26px;
+}
+
+@media (max-width: 992px) {
+	.ripzo-glass-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	.ripzo-glass-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.ripzo-glass-card {
+	background: linear-gradient(150deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38));
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+	border: 1px solid rgba(255, 255, 255, 0.75);
+	border-radius: 20px;
+	padding: 14px 14px 20px;
+	box-shadow: 0 18px 40px rgba(11, 13, 16, 0.10);
+	transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ripzo-glass-card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 26px 54px rgba(11, 13, 16, 0.16);
+}
+
+.ripzo-glass-thumb {
+	position: relative;
+	display: block;
+	border-radius: 14px;
+	overflow: hidden;
+	aspect-ratio: 16 / 9;
+}
+
+.ripzo-glass-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.ripzo-glass-info {
+	padding: 16px 6px 0;
+}
+
+.ripzo-glass-title {
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 19px;
+	line-height: 1.35;
+	margin: 0 0 10px;
+}
+
+.ripzo-glass-title a {
+	color: #0B0D10;
+	text-decoration: none;
+}
+
+.ripzo-glass-chip {
+	display: inline-block;
+	font-size: 12px;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #2f6f6a;
+	background: rgba(79, 157, 150, 0.14);
+	border: 1px solid rgba(79, 157, 150, 0.35);
+	padding: 5px 12px;
+	border-radius: 999px;
+}
+
+/* Faster-feeling video lightbox */
+.fancybox__spinner {
+	color: #4F9D96;
+}
+
+.fancybox__container {
+	--fancybox-bg: rgba(11, 13, 16, 0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ripzo-glass-section::before,
+	.ripzo-glass-section::after {
+		animation: none;
+	}
+}
+
+/* Designed client cards: show the full design, never crop it */
+.tt-pgi-image.ripzo-pgi-contain {
+	background-color: #0B0D10;
+}
+
+.tt-pgi-image.ripzo-pgi-contain img {
+	object-fit: contain;
+	aspect-ratio: auto;
+}
+
+/* Client design cards sit in a true 4:3 box */
+.tt-pgi-image.ripzo-pgi-contain {
+	aspect-ratio: 4 / 3;
+	height: auto !important;
+}
