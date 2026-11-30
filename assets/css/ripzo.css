@@ -555,3 +555,94 @@ body.tt-dark-mode-on .tt-logo-dark.ripzo-logo {
 .tt-scroll-to-top {
 	bottom: 92px !important;
 }
+
+/* Unique branded opening: preloader logo + line sweep */
+.ripzo-prel-logo {
+	display: block;
+	width: 64px;
+	height: auto;
+	margin: 0 auto 16px;
+	animation: ripzo-prel-logo-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ripzo-prel-logo-in {
+	from { opacity: 0; transform: perspective(600px) rotateX(55deg) translateY(14px) scale(0.9); }
+	to { opacity: 1; transform: perspective(600px) rotateX(0deg) translateY(0) scale(1); }
+}
+
+.tt-ptr-prel-text {
+	animation: ripzo-prel-text-in 1s ease 0.15s both;
+}
+
+@keyframes ripzo-prel-text-in {
+	from { opacity: 0; letter-spacing: 0.55em; }
+	to { opacity: 1; letter-spacing: 0.18em; }
+}
+
+.ripzo-prel-line {
+	width: 150px;
+	height: 2px;
+	margin: 18px auto 0;
+	background-color: rgba(242, 240, 233, 0.15);
+	overflow: hidden;
+}
+
+.ripzo-prel-line span {
+	display: block;
+	height: 100%;
+	width: 100%;
+	background-color: #4F9D96;
+	transform-origin: left;
+	animation: ripzo-prel-line-fill 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
+
+@keyframes ripzo-prel-line-fill {
+	from { transform: scaleX(0); }
+	to { transform: scaleX(1); }
+}
+
+/* Hero headline: 3D depth + pointer tilt (homepage) */
+#page-header .ph-caption {
+	perspective: 1100px;
+}
+
+#page-header .ph-caption-title {
+	transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(46px);
+	transform-style: preserve-3d;
+	transition: transform 0.35s ease-out;
+	text-shadow:
+		1px 1px 0 rgba(79, 157, 150, 0.35),
+		2px 2px 0 rgba(23, 28, 34, 0.9),
+		3px 3px 0 rgba(23, 28, 34, 0.75),
+		4px 4px 0 rgba(23, 28, 34, 0.6),
+		6px 6px 0 rgba(23, 28, 34, 0.45),
+		10px 14px 28px rgba(0, 0, 0, 0.55);
+}
+
+#page-header .ph-caption-subtitle {
+	transform: translateZ(24px);
+}
+
+#page-header .ph-caption .tt-btn {
+	transform: translateZ(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ripzo-prel-logo,
+	.tt-ptr-prel-text,
+	.ripzo-prel-line span {
+		animation: none;
+	}
+	#page-header .ph-caption-title {
+		transform: none;
+	}
+}
+
+/* Preloader text was theme-grey #444 - invisible on the dark curtain */
+body.tt-transition .tt-ptr-prel-content {
+	color: #F2F0E9;
+}
+
+.tt-ptr-prel-text span {
+	color: #4F9D96;
+}
