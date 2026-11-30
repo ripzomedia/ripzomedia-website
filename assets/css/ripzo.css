@@ -1,0 +1,212 @@
+/* --------------------------------------------------------------------
+*
+* Ripzo Media - brand overrides on top of the Hektor theme
+*
+* Brand system (Complete Brand Guidelines v1.2):
+* Deep Obsidian #0B0D10 - Graphite #171C22 - Warm Off-White #F2F0E9
+* Pure White #FFFFFF - Muted Teal #4F9D96 (accent, used sparingly)
+* Mist Grey #DCE5E4 - Silver Grey #A9B5B5
+* Display font: IBM Plex Mono - Body font: Inter - Wordmark: Manrope
+*
+-------------------------------------------------------------------- */
+
+
+/* ------------------------------------------------------------- *
+ * Typography
+/* ------------------------------------------------------------- */
+
+body {
+	font-size: 17px;
+}
+
+h1, h2, h3, h4, h5, h6,
+.tt-heading-title,
+.tt-heading-subtitle,
+.ph-caption-title,
+.ph-caption-subtitle,
+.tt-acc-head-title,
+.tt-pgi-title,
+.tt-pscr-item-title,
+.tt-footer-widget h2,
+.tt-footer-widget-heading,
+.tt-scrt-text,
+.tt-avlist-title,
+.tt-contact-info-heading {
+	font-family: "IBM Plex Mono", monospace;
+}
+
+.tt-heading-subtitle,
+.ph-caption-subtitle {
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+p {
+	line-height: 1.65;
+}
+
+
+/* ------------------------------------------------------------- *
+ * Logo (text wordmark - vector logo is not final yet)
+/* ------------------------------------------------------------- */
+
+.ripzo-logo {
+	display: inline-flex;
+	align-items: center;
+	gap: 11px;
+	line-height: 1;
+}
+
+.ripzo-logo-mark {
+	display: inline-block;
+	width: 21px;
+	height: 21px;
+	flex: 0 0 auto;
+	background-color: currentColor;
+	clip-path: polygon(0 0, 100% 0, 100% 62%, 62% 100%, 0 100%);
+}
+
+.ripzo-logo-word {
+	font-family: "Manrope", sans-serif;
+	font-weight: 800;
+	font-size: 19px;
+	letter-spacing: 0.14em;
+	white-space: nowrap;
+}
+
+.ripzo-logo-word-light {
+	font-weight: 600;
+	opacity: 0.65;
+}
+
+.tt-logo-light.ripzo-logo { color: #F2F0E9; }
+.tt-logo-dark.ripzo-logo { color: #0B0D10; }
+
+/* Preloader wordmark */
+.tt-ptr-prel-text {
+	font-family: "Manrope", sans-serif;
+	font-weight: 800;
+	font-size: 22px;
+	letter-spacing: 0.32em;
+	color: #F2F0E9;
+}
+.tt-ptr-prel-text span {
+	font-weight: 600;
+	opacity: 0.65;
+}
+
+
+/* ------------------------------------------------------------- *
+ * Hero
+/* ------------------------------------------------------------- */
+
+.ripzo-hero-btns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	justify-content: center;
+	margin-top: 36px;
+}
+
+
+/* ------------------------------------------------------------- *
+ * Dark section (Deep Obsidian block on a light page)
+/* ------------------------------------------------------------- */
+
+.ripzo-dark-section {
+	background-color: #0B0D10;
+	color: #F2F0E9;
+}
+
+.ripzo-dark-section h1,
+.ripzo-dark-section h2,
+.ripzo-dark-section h3,
+.ripzo-dark-section .tt-heading-title {
+	color: #F2F0E9;
+}
+
+.ripzo-dark-section .tt-heading-subtitle {
+	color: #4F9D96;
+}
+
+.ripzo-dark-section p,
+.ripzo-dark-section li {
+	color: #C9CFCE;
+}
+
+.ripzo-dark-section .tt-list li {
+	border-color: rgba(242, 240, 233, 0.18);
+}
+
+
+/* ------------------------------------------------------------- *
+ * Process steps
+/* ------------------------------------------------------------- */
+
+.ripzo-step {
+	border-top: 1px solid rgba(242, 240, 233, 0.22);
+	padding-top: 22px;
+	margin-bottom: 30px;
+}
+
+.ripzo-step-num {
+	font-family: "IBM Plex Mono", monospace;
+	font-weight: 600;
+	font-size: 40px;
+	line-height: 1;
+	color: #4F9D96;
+	margin-bottom: 16px;
+}
+
+.ripzo-step h3 {
+	margin-bottom: 10px;
+}
+
+
+/* ------------------------------------------------------------- *
+ * Work cards and values
+/* ------------------------------------------------------------- */
+
+.ripzo-pgi-note {
+	margin-top: 10px;
+	font-size: 15px;
+	line-height: 1.55;
+	color: var(--tt-text-muted-color);
+}
+
+.ripzo-value {
+	border-top: 2px solid #4F9D96;
+	padding-top: 18px;
+}
+
+.ripzo-value h3 {
+	margin-bottom: 10px;
+}
+
+.ripzo-list li {
+	margin-bottom: 10px;
+	line-height: 1.55;
+}
+
+.ripzo-role {
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 13px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #4F9D96;
+	margin-bottom: 18px;
+}
+
+
+/* ------------------------------------------------------------- *
+ * Footer
+/* ------------------------------------------------------------- */
+
+.ripzo-footer-brandline {
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 13px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #4F9D96;
+	margin-bottom: 14px;
+}
