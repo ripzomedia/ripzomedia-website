@@ -1285,3 +1285,42 @@ body.ripzo-nf #page-header .tt-btn-outline span {
 .ripzo-reel-card, .ripzo-float-card {
 	animation: ripzo-settle .8s ease-out both;
 }
+
+/* === Case study system section (NewForm-style) === */
+.ripzo-sys-wrap { background: #F6F3EC; }
+.ripzo-serif { font-family: 'Newsreader', Georgia, serif; font-weight: 500; }
+.ripzo-sys-meta { display: flex; justify-content: space-between; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #6d6a61; border-bottom: 1px solid #ddd6c7; padding-bottom: 10px; margin-bottom: 34px; flex-wrap: wrap; }
+.ripzo-sys-lede { max-width: 760px; font-size: 18px; line-height: 1.65; color: #2c2c2c; margin-top: 18px; }
+.ripzo-sys-note { max-width: 760px; font-size: 13px; color: #8a8578; margin-top: 10px; font-style: italic; }
+.ripzo-sys-diagram { margin-top: 40px; border: 1px solid #ddd6c7; border-radius: 18px; background: #FBF9F4; padding: 26px; }
+.ripzo-sys-row { display: grid; gap: 14px; }
+.ripzo-sys-inputs { grid-template-columns: repeat(3, 1fr); }
+.ripzo-sys-box { border: 1px solid #e2dccb; border-radius: 12px; background: #fff; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.ripzo-sys-box strong { font-size: 15px; }
+.ripzo-sys-box small { color: #6d6a61; font-size: 12.5px; line-height: 1.5; }
+.ripzo-sys-boxlabel { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; color: #4F9D96; display: block; margin-bottom: 6px; }
+.ripzo-sys-arrow { text-align: center; color: #a49d8a; font-size: 18px; line-height: 1; padding: 8px 0; }
+.ripzo-sys-engine { background: #101418; color: #fff; border-radius: 12px; text-align: center; padding: 16px; font-family: 'IBM Plex Mono', monospace; letter-spacing: .16em; font-size: 14px; }
+.ripzo-sys-engine small { display: block; margin-top: 5px; color: #b9b4a6; letter-spacing: .1em; font-size: 11px; }
+.ripzo-sys-output { border: 1px dashed #cfc7b2; border-radius: 12px; padding: 16px; background: #fff; }
+.ripzo-sys-thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 6px; }
+.ripzo-sys-thumbs img { width: 100%; aspect-ratio: 9/14; object-fit: cover; border-radius: 8px; display: block; }
+.ripzo-sys-framework { border: 1px solid #e2dccb; border-radius: 12px; background: #fff; padding: 16px; }
+.ripzo-sys-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.ripzo-sys-chips span { border: 1px solid #d8d2bf; border-radius: 999px; padding: 5px 13px; font-size: 12.5px; background: #F6F3EC; }
+.ripzo-sys-bottom { margin-top: 18px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .22em; color: #6d6a61; }
+.ripzo-sys-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.ripzo-sys-step { border-top: 2px solid #101418; padding-top: 14px; }
+.ripzo-sys-step span { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; color: #4F9D96; }
+.ripzo-sys-step strong { display: block; font-size: 17px; margin: 6px 0; font-family: 'Newsreader', Georgia, serif; font-weight: 600; }
+.ripzo-sys-step p { font-size: 14px; line-height: 1.6; color: #4c4a44; }
+.ripzo-cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+.ripzo-case { background: #101418; color: #EDEBE3; border-radius: 16px; padding: 24px; }
+.ripzo-case h3 { font-size: 24px; margin: 4px 0 10px; color: #fff; }
+.ripzo-case p { font-size: 14.5px; line-height: 1.65; color: #CFCBC0; }
+.ripzo-case small { display: block; margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #8fd0c9; }
+@media (max-width: 900px) {
+	.ripzo-sys-inputs, .ripzo-sys-steps, .ripzo-cases { grid-template-columns: 1fr; }
+	.ripzo-sys-thumbs { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+	.ripzo-sys-diagram { padding: 16px; }
+}
