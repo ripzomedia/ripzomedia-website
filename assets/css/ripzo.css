@@ -891,3 +891,123 @@ body.tt-transition .tt-ptr-prel-content {
 		max-width: 300px;
 	}
 }
+
+/* NewForm-style live reel carousel (short-form) */
+.ripzo-reel-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 18px;
+}
+
+.ripzo-reel-label {
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 13px;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+}
+
+.ripzo-live-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: #4F9D96;
+	animation: ripzo-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ripzo-pulse {
+	0%, 100% { opacity: 1; transform: scale(1); }
+	50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.ripzo-reel-arrows {
+	display: inline-flex;
+	gap: 8px;
+}
+
+.ripzo-arrow {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: 1px solid rgba(11, 13, 16, 0.3);
+	background: transparent;
+	color: inherit;
+	font-size: 17px;
+	cursor: pointer;
+	transition: background-color 0.25s, color 0.25s;
+}
+
+.ripzo-arrow:hover {
+	background-color: #0B0D10;
+	color: #F2F0E9;
+}
+
+.ripzo-reel-row {
+	display: flex;
+	gap: 18px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	padding: 4px 2px 10px;
+}
+
+.ripzo-reel-row::-webkit-scrollbar {
+	display: none;
+}
+
+.ripzo-reel-card {
+	flex: 0 0 252px;
+	scroll-snap-align: start;
+}
+
+@media (max-width: 640px) {
+	.ripzo-reel-card {
+		flex-basis: 216px;
+	}
+}
+
+.ripzo-reel-thumb {
+	position: relative;
+	display: block;
+	aspect-ratio: 9 / 16;
+	border-radius: 16px;
+	overflow: hidden;
+	background-color: #0B0D10;
+	box-shadow: 0 16px 36px rgba(11, 13, 16, 0.18);
+}
+
+.ripzo-reel-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.ripzo-reel-thumb iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	pointer-events: none;
+}
+
+.ripzo-reel-brand {
+	position: absolute;
+	top: 14px;
+	left: 14px;
+	z-index: 3;
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 11px;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: #F2F0E9;
+	background: rgba(11, 13, 16, 0.45);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	padding: 6px 11px;
+	border-radius: 999px;
+}
