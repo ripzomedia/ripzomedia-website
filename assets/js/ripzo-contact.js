@@ -1,6 +1,7 @@
-// Ripzo Media contact form - Web3Forms backend.
+// Ripzo Media contact form - FormSubmit AJAX backend.
 // Replaces the theme's built-in handler, which posts to mail.php
 // (PHP cannot run on GitHub Pages, so every submission failed).
+// Submissions are delivered to hello@ripzomedia.com.
 $(function () {
 	var $form = $("#tt-contact-form");
 	if (!$form.length) return;
@@ -10,23 +11,21 @@ $(function () {
 	$form.on("submit", function (e) {
 		e.preventDefault();
 
-		var $cfmContainer = $("#tt-contact-form-messages");
 		var $inner = $(".tt-cfm-inner");
 
 		$inner.empty().html('<span class="tt-cfm-sending">Sending your message...</span>');
 
 		var payload = {
-			access_key: "WEB3FORMS_ACCESS_KEY",
-			subject: "New enquiry from ripzomedia.com",
-			from_name: "Ripzo Media Website",
 			name: $("#sender-name").val(),
 			email: $("#sender-email").val(),
-			option: $("#sender-option").val(),
+			"Enquiry type": $("#sender-option").val(),
 			message: $("#sender-message").val(),
-			botcheck: ""
+			_subject: "New enquiry from ripzomedia.com",
+			_template: "table",
+			_captcha: "false"
 		};
 
-		fetch("https://api.web3forms.com/submit", {
+		fetch("https://formsubmit.co/ajax/hello@ripzomedia.com", {
 			method: "POST",
 			headers: { "Content-Type": "application/json", "Accept": "application/json" },
 			body: JSON.stringify(payload)
@@ -35,7 +34,7 @@ $(function () {
 		.then(function (data) {
 			$form.addClass("cfm-submitted");
 			$inner.empty();
-			if (data.success) {
+			if (data.success === true || data.success === "true") {
 				$inner.html('<span class="tt-cfm-success">Thank you - your message has been sent. You will receive a personal reply within one business day.</span>');
 				$form.trigger("reset");
 				$(".tt-form-group").removeClass("tt-fg-typing");
