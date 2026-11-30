@@ -13,6 +13,8 @@ $(function () {
 
 		var $inner = $(".tt-cfm-inner");
 
+		// The message box is hidden until the form has this class (theme CSS).
+		$form.addClass("cfm-submitted");
 		$inner.empty().html('<span class="tt-cfm-sending">Sending your message...</span>');
 
 		var payload = {
