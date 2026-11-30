@@ -91,6 +91,22 @@ p {
 .tt-logo-light.ripzo-logo { color: #F2F0E9; }
 .tt-logo-dark.ripzo-logo { color: #0B0D10; }
 
+/* Show exactly one logo variant (the .ripzo-logo flex display would
+   otherwise override the theme's display:none on the light logo) */
+.tt-logo-light.ripzo-logo { display: none; }
+
+body.ph-image-on.tt-ph-visible:not(.ph-bg-is-light-on):not(.tt-m-menu-active) #tt-header:not(.tt-filled) .tt-logo-light.ripzo-logo,
+body.ph-video-on.tt-ph-visible:not(.ph-bg-is-light-on):not(.tt-m-menu-active) #tt-header:not(.tt-filled) .tt-logo-light.ripzo-logo,
+body.tt-dark-mode-on .tt-logo-light.ripzo-logo {
+	display: inline-flex;
+}
+
+body.ph-image-on.tt-ph-visible:not(.ph-bg-is-light-on):not(.tt-m-menu-active) #tt-header:not(.tt-filled) .tt-logo-dark.ripzo-logo,
+body.ph-video-on.tt-ph-visible:not(.ph-bg-is-light-on):not(.tt-m-menu-active) #tt-header:not(.tt-filled) .tt-logo-dark.ripzo-logo,
+body.tt-dark-mode-on .tt-logo-dark.ripzo-logo {
+	display: none;
+}
+
 /* Preloader wordmark */
 .tt-ptr-prel-text {
 	font-family: "Manrope", sans-serif;
@@ -204,6 +220,27 @@ p {
 	text-transform: uppercase;
 	color: #4F9D96;
 	margin-bottom: 18px;
+}
+
+
+/* ------------------------------------------------------------- *
+ * Compact inner-page headers (MZ-style: no dead space)
+/* ------------------------------------------------------------- */
+
+#page-header:not(.ph-full) .page-header-inner {
+	padding-top: 148px;
+	padding-bottom: 62px;
+}
+
+@media (max-width: 768px) {
+	#page-header:not(.ph-full) .page-header-inner {
+		padding-top: 118px;
+		padding-bottom: 44px;
+	}
+
+	.ph-caption-description {
+		font-size: 15px;
+	}
 }
 
 
