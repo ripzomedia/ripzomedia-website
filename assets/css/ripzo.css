@@ -1011,3 +1011,189 @@ body.tt-transition .tt-ptr-prel-content {
 	padding: 6px 11px;
 	border-radius: 999px;
 }
+
+/* ============================================================
+   NewForm-inspired editorial system (2026-11-30)
+   Serif display type, light surfaces, black pill buttons.
+   ============================================================ */
+
+/* No opening animation - the site just opens */
+.tt-page-transition {
+	display: none !important;
+}
+
+/* Serif display type for headings */
+.ph-caption-title,
+.tt-heading-title,
+.tt-pgi-title,
+.ripzo-vcard-title,
+.ripzo-glass-title,
+.tt-accordion-title,
+#tt-footer .tt-footer-title {
+	font-family: "Newsreader", "Georgia", serif !important;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+}
+
+/* Hero headline: flat editorial serif, no 3D extrusion or tilt */
+#page-header .ph-caption-title {
+	text-shadow: none;
+	transform: none;
+}
+
+/* Primary buttons: near-black pills */
+.tt-btn-primary {
+	background-color: #101418 !important;
+	color: #F7F4EE !important;
+	border-color: #101418 !important;
+}
+
+/* ---- Homepage light hero (NewForm composition) ---- */
+body.ripzo-nf #page-header {
+	background-color: #F6F3EC;
+}
+
+body.ripzo-nf #page-header .ph-image {
+	display: none;
+}
+
+body.ripzo-nf #page-header .ph-caption-title {
+	color: #101418;
+}
+
+body.ripzo-nf #page-header .ph-caption-subtitle {
+	color: #5c6670;
+}
+
+body.ripzo-nf #page-header .ph-caption p {
+	color: #3d454e;
+}
+
+body.ripzo-nf #page-header .tt-btn-secondary {
+	border-color: rgba(16, 20, 24, 0.4);
+	color: #101418;
+}
+
+/* Nav over the light hero: dark logo and links */
+body.ripzo-nf #tt-header:not(.tt-filled) .tt-logo-light.ripzo-logo {
+	display: none !important;
+}
+
+body.ripzo-nf #tt-header:not(.tt-filled) .tt-logo-dark.ripzo-logo {
+	display: inline-flex !important;
+}
+
+body.ripzo-nf #tt-header:not(.tt-filled) .tt-main-menu-list > li > a {
+	color: #14181d;
+}
+
+body.ripzo-nf #tt-header:not(.tt-filled) .tt-header-tools,
+body.ripzo-nf #tt-header:not(.tt-filled) .tt-m-menu-toggle {
+	color: #14181d;
+}
+
+/* Floating video cards around the hero */
+.ripzo-float-layer {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+}
+
+#page-header .page-header-inner {
+	position: relative;
+	z-index: 2;
+}
+
+.ripzo-float-card {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	width: 128px;
+	margin: 0;
+	border-radius: 12px;
+	overflow: hidden;
+	transform: rotate(var(--r));
+	box-shadow: 0 22px 44px rgba(16, 20, 24, 0.22);
+	animation: ripzo-float-drift 7s ease-in-out var(--d) infinite alternate;
+}
+
+.ripzo-float-card img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.ripzo-float-wide {
+	width: 168px;
+}
+
+@keyframes ripzo-float-drift {
+	from { margin-top: 0; }
+	to { margin-top: -12px; }
+}
+
+@media (max-width: 1199px) {
+	.ripzo-float-card {
+		display: none;
+	}
+}
+
+/* Client strip under the hero */
+.ripzo-client-strip {
+	background-color: #F6F3EC;
+	padding: 34px 0 40px;
+	border-bottom: 1px solid rgba(16, 20, 24, 0.08);
+	text-align: center;
+}
+
+.ripzo-client-strip-label {
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 12px;
+	letter-spacing: 0.28em;
+	text-transform: uppercase;
+	color: #8a929a;
+	margin-bottom: 16px;
+}
+
+.ripzo-client-names {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 14px 38px;
+	font-family: "Newsreader", "Georgia", serif;
+	font-size: 21px;
+	color: #6d757e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ripzo-float-card {
+		animation: none;
+	}
+}
+
+/* Light-hero contrast fixes (specificity) */
+body.ripzo-nf #tt-header:not(.tt-filled) .tt-main-menu-list > li > a {
+	color: #14181d !important;
+}
+
+body.ripzo-nf #page-header .ph-caption-description,
+body.ripzo-nf #page-header .ph-caption-description p {
+	color: #3d454e !important;
+}
+
+body.ripzo-nf #page-header .tt-btn-outline {
+	border-color: rgba(16, 20, 24, 0.45) !important;
+	color: #101418 !important;
+	background-color: transparent !important;
+}
+
+body.ripzo-nf #page-header .ph-social a,
+body.ripzo-nf #tt-header:not(.tt-filled) .tt-ol-menu-toggle-btn-text,
+body.ripzo-nf #tt-header:not(.tt-filled) .tt-mode-toggle {
+	color: #14181d !important;
+}
+
+body.ripzo-nf #page-header .tt-btn-outline span {
+	color: #101418 !important;
+}

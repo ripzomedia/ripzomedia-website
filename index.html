@@ -57,8 +57,9 @@
 		<meta name="twitter:title" content="Ripzo Media - Video Editing for Doctors and Clinics">
 		<meta name="twitter:description" content="Ripzo Media is a premium video editing and content repurposing partner for doctors, private clinics and healthcare specialists in Europe. Clinical precision. Creative storytelling.">
 		<link rel="icon" type="image/png" href="assets/img/favicon.png">
+			<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
 	</head>
-<body id="body" class="tt-transition tt-magic-cursor tt-smooth-scroll" style="--tt-bg-pattern: url('../img/bg-pattern.png');">
+<body id="body" class="ripzo-nf tt-transition tt-magic-cursor tt-smooth-scroll" style="--tt-bg-pattern: url('../img/bg-pattern.png');">
 
 
 		<!-- *************************************
@@ -74,9 +75,7 @@
 				<div class="tt-ptr-preloader">
 					<div class="tt-ptr-prel-content">
 						<!-- Hint: You may need to change the img height and opacity to match your logo type. You can do this from the "theme.css" file (find: ".tt-ptr-prel-image"). -->
-						<img class="ripzo-prel-logo" src="assets/img/logo-mark-white.png" alt="">
 						<div class="tt-ptr-prel-text">RIPZO <span>MEDIA</span></div>
-						<div class="ripzo-prel-line"><span></span></div>
 					</div> <!-- /.tt-ptr-prel-content -->
 				</div> <!-- /.tt-ptr-preloader -->
 			</div>
@@ -207,6 +206,15 @@
 						</div>
 					</div>
 
+
+					<div class="ripzo-float-layer" aria-hidden="true">
+						<figure class="ripzo-float-card" style="--x:4%; --y:12%; --r:-6deg; --d:0s"><img src="assets/img/portfolio/poster-short-1.jpg" alt=""></figure>
+						<figure class="ripzo-float-card" style="--x:13%; --y:52%; --r:4deg; --d:1.2s"><img src="assets/img/portfolio/poster-short-2.jpg" alt=""></figure>
+						<figure class="ripzo-float-card ripzo-float-wide" style="--x:6%; --y:76%; --r:-3deg; --d:0.6s"><img src="assets/img/portfolio/real-long-2.jpg" alt=""></figure>
+						<figure class="ripzo-float-card" style="--x:84%; --y:10%; --r:5deg; --d:0.9s"><img src="assets/img/portfolio/poster-short-3.jpg" alt=""></figure>
+						<figure class="ripzo-float-card ripzo-float-wide" style="--x:79%; --y:48%; --r:-4deg; --d:1.6s"><img src="assets/img/portfolio/real-long-3.jpg" alt=""></figure>
+						<figure class="ripzo-float-card" style="--x:86%; --y:74%; --r:6deg; --d:0.3s"><img src="assets/img/portfolio/poster-short-2.jpg" alt=""></figure>
+					</div>
 					<div class="page-header-inner">
 						<div class="ph-caption">
 							<div class="ph-caption-inner">
@@ -370,7 +378,17 @@
 						</div>
 					</div>
 
-					<div class="tt-section">
+					
+				<div class="ripzo-client-strip">
+					<div class="tt-wrap">
+						<div class="ripzo-client-strip-label">( Editing for )</div>
+						<div class="ripzo-client-names">
+							<span>Simi Rayat</span><span>Global Joy Mission</span><span>TestoLife BD</span><span>Smile Stories</span><span>Dr S R Khan</span><span>Vision Keepers</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="tt-section">
 						<div class="tt-section-inner tt-wrap">
 							<div class="tt-row">
 								<div class="tt-col-lg-7 tt-align-self-center">
@@ -961,26 +979,6 @@
 			<i class="fa-brands fa-whatsapp"></i>
 		</a>
 	
-		<script>
-		(function(){
-			var header = document.getElementById('page-header');
-			if (!header || !window.matchMedia('(pointer: fine)').matches) return;
-			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-			var caption = header.querySelector('.ph-caption');
-			if (!caption) return;
-			header.addEventListener('mousemove', function(e){
-				var r = header.getBoundingClientRect();
-				var x = (e.clientX - r.left) / r.width - 0.5;
-				var y = (e.clientY - r.top) / r.height - 0.5;
-				caption.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
-				caption.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg');
-			});
-			header.addEventListener('mouseleave', function(){
-				caption.style.setProperty('--rx', '0deg');
-				caption.style.setProperty('--ry', '0deg');
-			});
-		})();
-		</script>
 	
 		<script>
 		document.querySelectorAll('.ripzo-tab').forEach(function(btn){
