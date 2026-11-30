@@ -59,11 +59,20 @@ p {
 
 .ripzo-logo-mark {
 	display: inline-block;
-	width: 21px;
-	height: 21px;
+	width: 25px;
+	height: 28px;
 	flex: 0 0 auto;
-	background-color: currentColor;
-	clip-path: polygon(0 0, 100% 0, 100% 62%, 62% 100%, 0 100%);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+}
+
+.tt-logo-light .ripzo-logo-mark {
+	background-image: url("../img/logo-mark-white.png");
+}
+
+.tt-logo-dark .ripzo-logo-mark {
+	background-image: url("../img/logo-mark-black.png");
 }
 
 .ripzo-logo-word {
@@ -195,6 +204,59 @@ p {
 	text-transform: uppercase;
 	color: #4F9D96;
 	margin-bottom: 18px;
+}
+
+
+/* ------------------------------------------------------------- *
+ * Professional type scale (redesign pass, benchmarked against
+ * international agency sites: restrained hero, consistent steps)
+/* ------------------------------------------------------------- */
+
+#page-header .ph-caption-title {
+	font-size: clamp(34px, 4.4vw, 62px) !important;
+	line-height: 1.14;
+	letter-spacing: -0.01em;
+}
+
+.tt-heading-title {
+	font-size: clamp(25px, 2.9vw, 39px) !important;
+	line-height: 1.22;
+}
+
+.tt-heading-subtitle {
+	font-size: 13px !important;
+}
+
+.tt-portfolio-scroller {
+	--_tt-pscr-font-size: clamp(19px, 2vw, 30px);
+}
+
+.tt-pscr-item-title {
+	font-weight: 500;
+}
+
+.tt-scrt-text {
+	font-size: clamp(26px, 3.6vw, 52px) !important;
+}
+
+.tt-pgi-title {
+	font-size: clamp(17px, 1.5vw, 23px) !important;
+}
+
+.tt-acc-head-title {
+	font-size: clamp(18px, 1.8vw, 25px) !important;
+}
+
+.ripzo-founder-photo {
+	max-width: 290px;
+	margin-bottom: 30px;
+}
+
+.ripzo-founder-photo img {
+	border-radius: 12px;
+	display: block;
+	width: 100%;
+	height: auto;
 }
 
 
