@@ -1324,3 +1324,13 @@ body.ripzo-nf #page-header .tt-btn-outline span {
 	.ripzo-sys-thumbs { grid-template-columns: repeat(5, 1fr); gap: 6px; }
 	.ripzo-sys-diagram { padding: 16px; }
 }
+
+/* === Client logo marquee (NewForm-style, scrolls left) === */
+.ripzo-logo-marquee { overflow: hidden; margin-top: 20px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.ripzo-logo-track { display: flex; align-items: center; gap: 64px; width: max-content; padding-right: 64px; animation: ripzo-logo-scroll 32s linear infinite; }
+.ripzo-logo-marquee:hover .ripzo-logo-track { animation-play-state: paused; }
+@keyframes ripzo-logo-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ripzo-logo-item { display: inline-flex; align-items: center; flex: 0 0 auto; }
+.ripzo-logo-item img { height: 34px; width: auto; display: block; opacity: .82; }
+.ripzo-logo-word { font-family: 'Newsreader', Georgia, serif; font-size: 21px; font-weight: 600; letter-spacing: .01em; color: #46443e; white-space: nowrap; opacity: .85; }
+@media (max-width: 640px) { .ripzo-logo-track { gap: 44px; padding-right: 44px; } .ripzo-logo-item img { height: 28px; } .ripzo-logo-word { font-size: 18px; } }
