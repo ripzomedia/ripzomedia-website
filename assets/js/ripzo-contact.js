@@ -17,7 +17,8 @@ $(function () {
 		$form.addClass("cfm-submitted");
 		$inner.empty().html('<span class="tt-cfm-sending">Sending your message...</span>');
 
-		var payload = {
+		// Form-encoded body = a "simple request", so no CORS preflight.
+		var payload = new URLSearchParams({
 			access_key: "35c29db6-6e02-4034-85ad-aacd73ea18ca",
 			subject: "New enquiry from ripzomedia.com",
 			from_name: "Ripzo Media Website",
@@ -26,12 +27,12 @@ $(function () {
 			"Enquiry type": $("#sender-option").val(),
 			message: $("#sender-message").val(),
 			botcheck: ""
-		};
+		});
 
 		fetch("https://api.web3forms.com/submit", {
 			method: "POST",
-			headers: { "Content-Type": "application/json", "Accept": "application/json" },
-			body: JSON.stringify(payload)
+			headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+			body: payload
 		})
 		.then(function (r) { return r.json(); })
 		.then(function (data) {
